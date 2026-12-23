@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МойКласс — школьный дневник</title>
+<style>
+:root{--blue:#345de7;--blue2:#eaf0ff;--ink:#182238;--muted:#78839a;--bg:#f5f7fc;--line:#e9edf5;--green:#13865f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--line);padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850}.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;font-size:20px}
+.pill{background:#eef8f4;color:var(--green);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:750}
+main{max-width:1100px;margin:26px auto;padding:0 17px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-size:27px;margin:0 0 3px}.muted{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--blue2);color:var(--blue);font:inherit;font-weight:750;cursor:pointer}
+button.active,button.primary{background:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 8px 28px #263b7008}
+.card h2{font-size:17px;margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{display:block;font-size:25px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.mark{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:#eaf7f1;color:#13865f;font-weight:850}
+.item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.time{font-size:12px;color:var(--muted);width:83px}.subj{font-weight:750}.room{margin-left:auto;color:var(--muted);font-size:12px}
+.hidden{display:none}.formrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.formrow input,.formrow select{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
+.note{margin-top:14px;padding:12px;border-radius:11px;background:#fff7e5;color:#805e18;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.card{padding:15px}th,td{padding:9px 4px}.welcome{align-items:start}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">М</div>МойКласс</div><span class="pill">ДЕМО-ВЕРСИЯ</span></header>
+<main>
+<div class="welcome"><div><div class="muted">Личный кабинет ученика</div><h1>Привет, Александр!</h1><div class="muted">7 «А» класс · Учебный год 2026–2027</div></div>
+<div class="tabs"><button class="active" data-view="home">Главная</button><button data-view="grades">Оценки</button><button data-view="schedule">Расписание</button></div></div>
+<section id="home">
+<div class="stats"><div class="stat"><b id="avg">4,5</b><span>Средний балл</span></div><div class="stat"><b id="count">4</b><span>Оценок</span></div><div class="stat"><b>5</b><span>Уроков сегодня</span></div></div>
+<div class="grid"><div class="card"><h2>Последние оценки</h2><table><thead><tr><th>Предмет</th><th>Работа</th><th>Оценка</th></tr></thead><tbody id="gradesRows"></tbody></table><div class="formrow"><button class="primary" onclick="show('grades')">Все оценки</button></div></div>
+<div class="card"><h2>Сегодня по расписанию</h2><div id="homeSchedule"></div><div class="note">Данные вымышлены. Это независимый учебный проект, не официальный Дневник.ру.</div></div></div>
+</section>
+<section id="grades" class="hidden"><div class="card"><h2>Журнал оценок</h2><table><thead><tr><th>Предмет</th><th>Работа</th><th>Оценка</th></tr></thead><tbody id="allGrades"></tbody></table><div class="note">В этой демонстрации редактирование включается локально. Для настоящих аккаунтов и защиты оценок потребуется серверная авторизация.</div><button class="primary" style="margin-top:12px" id="ownerBtn">Открыть демо-режим владельца</button><div id="ownerPanel" class="hidden"><div class="formrow"><input id="newSubject" placeholder="Предмет"><input id="newWork" placeholder="Работа"><select id="newMark"><option>5</option><option>4</option><option>3</option><option>2</option></select><button class="primary" id="addGrade">Добавить</button></div></div></div></section>
+<section id="schedule" class="hidden"><div class="card"><h2>Понедельник</h2><div id="fullSchedule"></div></div></section>
+</main><footer>МойКласс · Независимый демонстрационный проект</footer>
+<script>
+let grades=[['Математика','Самостоятельная',5],['Русский язык','Диктант',4],['История','Ответ у доски',5],['Английский язык','Словарный тест',4]];
+const lessons=[['08:30–09:15','Математика','12'],['09:25–10:10','Русский язык','18'],['10:20–11:05','История','21'],['11:25–12:10','Английский язык','15'],['12:20–13:05','Физкультура','Спортзал']];
+function render(){let rows=grades.map(g=>`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td><td><span class="mark">${g[2]}</span></td></tr>`).join('');document.querySelector('#gradesRows').innerHTML=rows;document.querySelector('#allGrades').innerHTML=rows;document.querySelector('#count').textContent=grades.length;document.querySelector('#avg').textContent=(grades.reduce((a,g)=>a+g[2],0)/grades.length).toFixed(1).replace('.',',');let ls=lessons.map(l=>`<div class="item"><span class="time">${l[0]}</span><span class="subj">${l[1]}</span><span class="room">Каб. ${l[2]}</span></div>`).join('');document.querySelector('#homeSchedule').innerHTML=ls;document.querySelector('#fullSchedule').innerHTML=ls}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===id|| (id==='home'&&b.dataset.view==='home')))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.querySelector('#ownerBtn').onclick=()=>document.querySelector('#ownerPanel').classList.toggle('hidden');
+document.querySelector('#addGrade').onclick=()=>{let s=document.querySelector('#newSubject').value.trim(),w=document.querySelector('#newWork').value.trim(),m=Number(document.querySelector('#newMark').value);if(!s||!w){alert('Укажи предмет и работу');return}grades.push([s,w,m]);render();document.querySelector('#newSubject').value='';document.querySelector('#newWork').value=''};
+render();
+</script></body></html>
